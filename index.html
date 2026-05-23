@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plateforme professionnelle de suivi et conservation des médicaments, avec calculateur et conseils pratiques." />
+  <title data-i18n="pageTitle">Conservation des Médicaments</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <h1 data-i18n="title">Plateforme de conservation et de gestion des médicaments</h1>
+        <p data-i18n="subtitle">Information, sensibilisation et suivi des dates de péremption pour mieux protéger votre santé.</p>
+      </div>
+
+      <figure class="hero-figure" aria-hidden="true">
+        <img src="hero-image.jpg?v=1" alt="" class="hero-image" />
+        <figcaption class="hero-caption" data-i18n="heroCaption">Votre photo</figcaption>
+      </figure>
+
+      <div class="slogan">
+        <div class="slogan-track">
+          <span data-i18n="heroSlogan">Votre santé, notre priorité</span>
+          <span class="slogan-sep"> — </span>
+          <span data-i18n="heroSlogan">Votre santé, notre priorité</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="hero-navigation" aria-expanded="false">☰</button>
+        <nav id="hero-navigation" class="hero-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="#presentation" data-i18n="navInfos">Infos</a></li>
+            <li><a href="#conservation" data-i18n="navConservation">Conservation</a></li>
+            <li><a href="#depot" data-i18n="navDepot">Dépôt</a></li>
+            <li><a href="#fiches" data-i18n="navFiches">Fiches</a></li>
+            <li><a href="#gestion" data-i18n="navCalculateur">Calculateur</a></li>
+          </ul>
+        </nav>
+
+        <div class="settings-bar">
+          <div class="lang-switcher">
+            <label for="language-select" data-i18n="languageLabel">Langue</label>
+            <select id="language-select">
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+              <option value="sw">Kiswahili</option>
+            </select>
+          </div>
+          <div class="theme-switcher">
+            <label for="theme-select" data-i18n="themeLabel">Thème</label>
+            <select id="theme-select">
+              <option value="light" data-i18n="themeLight">Lumière</option>
+              <option value="sober" data-i18n="themeSober">Sobre</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <a class="cta" href="#gestion" data-i18n="cta">Commencer</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="presentation" class="card">
+      <h2 data-i18n="why">Pourquoi c’est important</h2>
+      <p data-i18n="whyText">La bonne conservation des médicaments et le respect des dates de péremption permettent d’assurer leur efficacité et d’éviter des risques pour la santé. Cette plateforme vise à vous accompagner avec des conseils clairs et des outils pratiques.</p>
+    </section>
+
+    <section id="conservation" class="card">
+      <h2 data-i18n="conservationTitle">Conseils de conservation</h2>
+      <ul>
+        <li data-i18n="storageItem1">Gardez les médicaments dans leur emballage d’origine et à l’abri de l’humidité.</li>
+        <li data-i18n="storageItem2">Évitez les sources de chaleur et la lumière directe.</li>
+        <li data-i18n="storageItem3">Respectez les conditions de stockage indiquées sur la notice.</li>
+        <li data-i18n="storageItem4">Ne mélangez pas plusieurs médicaments dans le même contenant.</li>
+        <li data-i18n="storageItem5">Jetez soigneusement les médicaments périmés ou non utilisés.</li>
+      </ul>
+    </section>
+
+    <section id="depot" class="card">
+      <h2 data-i18n="depotTitle">Dépôt et vérification</h2>
+      <p data-i18n="depotText">Enregistrez votre lieu de stockage et suivez vos vérifications directement depuis le navigateur.</p>
+      <div class="depot-grid">
+        <div class="depot-box">
+          <h3 data-i18n="depotPlaceTitle">Emplacement du dépôt</h3>
+          <label>
+            <span data-i18n="depotPlaceLabel">Lieu de dépôt</span>
+            <input id="deposit-location" type="text" data-i18n-placeholder="depositLocationPlaceholder" placeholder="Ex: Armoire pharmacie, Réfrigérateur" />
+          </label>
+          <div class="deposit-controls">
+            <select id="deposit-select" aria-label="Sélection des emplacements enregistrés">
+              <option value="" data-i18n="selectDepositPlaceholder">-- Choisir un emplacement enregistré --</option>
+            </select>
+            <button id="add-location" type="button" data-i18n="saveLocation">Enregistrer lieu</button>
+            <button id="set-active-location" type="button" data-i18n="setActiveLocation">Définir comme actif</button>
+          </div>
+          <p id="saved-location" class="small-note hidden" role="status" aria-live="polite" data-i18n="depositSaved">Lieu enregistré.</p>
+          <ul id="saved-locations" class="small-note"></ul>
+        </div>
+        <div class="depot-box">
+          <h3 data-i18n="checklistTitle">Liste de vérification</h3>
+          <p data-i18n="checklistText">Ajoutez, modifiez et cochez vos points de contrôle pour le stockage des médicaments.</p>
+          <div class="form-grid">
+            <label>
+              <span data-i18n="checklistItemLabel">Nouvel élément</span>
+              <input id="new-item" type="text" data-i18n-placeholder="checklistPlaceholder" placeholder="Ex: vérifier la date de péremption" />
+            </label>
+            <button id="add-item" type="button" data-i18n="addItem">Ajouter</button>
+          </div>
+          <ul id="checklist" class="checklist"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="fiches" class="card">
+      <h2 data-i18n="fichesTitle">Fiches médicaments</h2>
+      <p data-i18n="fichesText">Consultez des informations claires sur des catégories de médicaments courants et leurs conseils de conservation.</p>
+      <div class="search-row">
+        <label data-i18n="searchLabel">
+          Rechercher une fiche
+          <input id="filter-med" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Ex: sirop, comprimé, paracétamol" />
+        </label>
+      </div>
+
+      <div class="med-list">
+        <article class="med-card" data-key="paracetamol" data-tags="paracétamol douleur fièvre">
+          <h3 data-i18n="medParacetamolTitle">Paracétamol</h3>
+          <p data-i18n="medParacetamolDesc">Utilisé contre la douleur et la fièvre. Conserver à température ambiante, à l’abri de l’humidité.</p>
+        </article>
+        <article class="med-card" data-key="amoxicillin" data-tags="antibiotique amoxicilline infection bactérienne">
+          <h3 data-i18n="medAmoxicillinTitle">Amoxicilline</h3>
+          <p data-i18n="medAmoxicillinDesc">Antibiotique oral. Respecter la durée de traitement prescrite et éviter l’exposition à la chaleur.</p>
+        </article>
+        <article class="med-card" data-key="coughSyrup" data-tags="sirop toux gorge mucolytique">
+          <h3 data-i18n="medCoughSyrupTitle">Sirop contre la toux</h3>
+          <p data-i18n="medCoughSyrupDesc">Conserver dans son flacon fermé. Après ouverture, utiliser dans les délais indiqués sur l’emballage.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gestion" class="card">
+      <h2 data-i18n="gestionTitle">Gérer les dates de péremption</h2>
+      <p data-i18n="gestionText">Enregistrez vos médicaments et calculez facilement leur date de péremption pour rester organisé.</p>
+      <div class="calculator-sheet">
+        <div class="calculator-sheet-header">
+          <h3 data-i18n="calculatorSheetTitle">Fiche de calcul</h3>
+          <p data-i18n="calculatorSheetText">Remplissez cette fiche pour calculer la date de péremption et savoir quand agir.</p>
+        </div>
+
+        <form id="calculator-form" class="form-grid">
+        <label data-i18n="userNameLabel">
+          Nom de la personne
+          <input id="user-name" type="text" data-i18n-placeholder="userNamePlaceholder" placeholder="Plamedie Agamile Christinne" value="Plamedie Agamile Christinne" required />
+        </label>
+        <label data-i18n="medicineLabel">
+          Médicament
+          <input id="med-name" type="text" data-i18n-placeholder="medicinePlaceholder" placeholder="Nom du médicament" required />
+        </label>
+        <label data-i18n="startDateLabel">
+          Date d’ouverture / d’achat
+          <input id="start-date" type="date" required />
+        </label>
+        <label data-i18n="shelfLifeLabel">
+          Durée de conservation (en jours)
+          <input id="shelf-life" type="number" min="1" data-i18n-placeholder="shelfLifePlaceholder" placeholder="Ex: 180" required />
+        </label>
+        <button type="submit" data-i18n="calc">Calculer</button>
+      </form>
+        <div class="refusal-field">
+          <label for="refusal-date">
+            <span data-i18n="refusalLabel">Date de refus</span>
+            <input id="refusal-date" type="date" placeholder="" />
+          </label>
+        </div>
+        <p class="calculator-note" data-i18n="calculatorNote">Après avoir rempli tous les champs, appuyez sur Calculer pour afficher la date de refus et l’état.</p>
+        <div id="result" class="result hidden" aria-live="polite"></div>
+        <div id="refusal-result" class="result hidden" aria-live="polite"></div>
+      </div>
+      <div id="history" class="history hidden">
+        <h3 data-i18n="historyTitle">Historique</h3>
+        <p id="history-empty" class="small-note hidden" data-i18n="historyEmpty">Aucune date enregistrée.</p>
+        <ul id="history-list"></ul>
+      </div>
+    </section>
+
+    <section id="faq" class="card">
+      <h2 data-i18n="habitsTitle">Bonnes habitudes</h2>
+      <p data-i18n="habitsText">Vérifiez régulièrement vos armoires à pharmacie, notez les dates importantes et jetez les produits inutilisés de manière responsable.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footerText">© 2026 Plateforme de conservation des médicaments. Pour toute question, consultez un professionnel de santé.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
